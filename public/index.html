@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webhook Inspector | WambuLabs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font:15px system-ui,sans-serif}
+header{background:#111827;color:white;padding:28px 24px}
+.wrap{max-width:1150px;margin:auto}
+header h1{margin:8px 0;font-size:29px}
+main{padding:24px}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:23px;margin-bottom:20px}
+h2{font-size:20px;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1.7fr;gap:20px}
+button{background:#2563eb;color:white;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e2e8f0;color:#334155}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.endpoint{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:15px;overflow-wrap:anywhere;font-family:monospace}
+.event{display:block;text-align:left;background:#f8fafc;color:#172033;width:100%;margin-bottom:9px;border:1px solid #e2e8f0}
+.event:hover{border-color:#2563eb}
+.event small{display:block;color:#64748b;font-weight:400;margin-top:5px}
+pre{background:#111827;color:#d1fae5;padding:17px;border-radius:10px;overflow:auto;max-height:400px;white-space:pre-wrap;overflow-wrap:anywhere}
+.muted{color:#64748b;font-size:14px}
+#status:empty{display:none}
+#status{background:#dbeafe;color:#1e40af;padding:14px;border-radius:8px;margin-bottom:20px}
+footer{text-align:center;color:#64748b;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<strong>WambuLabs</strong>
+<h1>Webhook Inspector</h1>
+<p>Receive and inspect JSON webhook deliveries.</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<section class="panel">
+<h2>Webhook endpoint</h2>
+<div class="endpoint" id="endpoint"></div>
+
+<div class="actions">
+<button id="copy" class="secondary">Copy endpoint</button>
+<button id="sample">Send test webhook</button>
+<button id="refresh" class="secondary">Refresh history</button>
+</div>
+
+<p class="muted">POST JSON requests to this endpoint or use another channel name.</p>
+</section>
+
+<div class="grid">
+
+<section class="panel">
+<h2>Recent deliveries</h2>
+<div id="events" class="muted">Loading...</div>
+</section>
+
+<section class="panel">
+<h2>Delivery details</h2>
+<p id="metadata" class="muted">Select a delivery to inspect it.</p>
+
+<h3>Headers</h3>
+<pre id="headers">No event selected</pre>
+
+<h3>JSON payload</h3>
+<pre id="payload">No event selected</pre>
+</section>
+
+</div>
+
+<footer>WambuLabs &middot; FastAPI &middot; SQLite</footer>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
